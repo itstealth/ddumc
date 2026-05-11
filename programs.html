@@ -1,0 +1,223 @@
+<style>
+/* ==========================================================
+   ISOLATED PROGRAMS SECTION STYLES
+   Prefix: ddumc-prg-
+   ========================================================== */
+
+/* Variables */
+:root {
+  --ddumc-prg-font: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --ddumc-prg-primary: #042066;
+  --ddumc-prg-accent: #cd2122;
+  --ddumc-prg-text-main: #333333;
+  --ddumc-prg-text-mut: #666666;
+  --ddumc-prg-radius: 16px;
+  --ddumc-prg-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  --ddumc-prg-shadow-hover: 0 20px 40px rgba(0,0,0,0.25);
+  --ddumc-prg-transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.ddumc-prg-wrapper {
+  position: relative;
+  font-family: var(--ddumc-prg-font);
+  /* Pure CSS Parallax Background */
+  background-image: url('images/about/bg-programe.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding: 120px 20px;
+}
+
+/* Premium Dark Gradient Overlay */
+.ddumc-prg-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(4, 32, 102, 0.85) 0%, rgba(0, 0, 0, 0.5) 100%);
+  z-index: 1;
+}
+
+.ddumc-prg-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.ddumc-prg-header {
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+.ddumc-prg-label {
+  display: inline-block;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #ffcccc; /* Soft red accent */
+  font-weight: 600;
+  margin-bottom: 16px;
+  background: rgba(205, 33, 34, 0.2);
+  padding: 8px 20px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+}
+
+.ddumc-prg-title {
+  font-size: 3rem;
+  color: #ffffff;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.2;
+  text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.ddumc-prg-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+}
+
+@media (min-width: 768px) {
+  .ddumc-prg-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .ddumc-prg-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Premium Glassmorphism Cards */
+.ddumc-prg-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--ddumc-prg-radius);
+  padding: 45px 30px;
+  box-shadow: var(--ddumc-prg-shadow);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: var(--ddumc-prg-transition);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  z-index: 1;
+}
+
+/* Card Hover Accent Line */
+.ddumc-prg-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--ddumc-prg-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: var(--ddumc-prg-transition);
+  z-index: 2;
+}
+
+.ddumc-prg-card:hover {
+  transform: translateY(-12px);
+  box-shadow: var(--ddumc-prg-shadow-hover);
+  background: #ffffff; /* Becomes solid white on hover for clarity */
+}
+
+.ddumc-prg-card:hover::before {
+  transform: scaleX(1);
+}
+
+.ddumc-prg-card-badge {
+  align-self: flex-start;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: rgba(4, 32, 102, 0.08);
+  color: var(--ddumc-prg-primary);
+  margin-bottom: 25px;
+  transition: var(--ddumc-prg-transition);
+}
+
+.ddumc-prg-card:hover .ddumc-prg-card-badge {
+  background: var(--ddumc-prg-primary);
+  color: #ffffff;
+}
+
+.ddumc-prg-card-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--ddumc-prg-primary);
+  margin: 0 0 15px 0;
+  letter-spacing: -0.5px;
+}
+
+.ddumc-prg-card-desc {
+  font-size: 1rem;
+  color: var(--ddumc-prg-text-mut);
+  line-height: 1.7;
+  margin: 0;
+}
+</style>
+
+<section class="ddumc-prg-wrapper">
+  <!-- The dark overlay and parallax background are built natively into this wrapper via CSS -->
+  <div class="ddumc-prg-container">
+    <div class="ddumc-prg-header">
+      <span class="ddumc-prg-label">Explore Our</span>
+      <h2 class="ddumc-prg-title">Academic Programs</h2>
+    </div>
+
+    <div class="ddumc-prg-grid">
+      <!-- PG Program -->
+      <a href="#" class="ddumc-prg-card">
+        <span class="ddumc-prg-card-badge">Post Graduate</span>
+        <h3 class="ddumc-prg-card-title">M.Ed.</h3>
+        <p class="ddumc-prg-card-desc">Master of Education program designed to shape advanced educators and thought leaders.</p>
+      </a>
+
+      <!-- UG Programs -->
+      <a href="#" class="ddumc-prg-card">
+        <span class="ddumc-prg-card-badge">Under Graduate</span>
+        <h3 class="ddumc-prg-card-title">BBA</h3>
+        <p class="ddumc-prg-card-desc">Bachelor of Business Administration focusing on modern management and leadership skills.</p>
+      </a>
+
+      <a href="#" class="ddumc-prg-card">
+        <span class="ddumc-prg-card-badge">Under Graduate</span>
+        <h3 class="ddumc-prg-card-title">BCA</h3>
+        <p class="ddumc-prg-card-desc">Bachelor of Computer Applications preparing you for the cutting-edge tech industry.</p>
+      </a>
+
+      <a href="#" class="ddumc-prg-card">
+        <span class="ddumc-prg-card-badge">Under Graduate</span>
+        <h3 class="ddumc-prg-card-title">B.Ed.</h3>
+        <p class="ddumc-prg-card-desc">Bachelor of Education program building strong foundations for future teachers.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+// The complex JS has been removed in favor of native, ultra-smooth CSS parallax
+// using 'background-attachment: fixed' on the main wrapper.
+</script>

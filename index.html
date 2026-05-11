@@ -423,6 +423,65 @@
 				width: fit-content;
 			}
 		}
+		/* Custom Programs Section Styles - Minimalistic */
+		.program-tabs .nav-link {
+			background: transparent;
+			color: #666;
+			border: none;
+			border-left: 3px solid transparent;
+			border-radius: 0;
+			transition: all 0.3s ease;
+			padding: 12px 24px;
+			cursor: pointer;
+			text-align: left;
+		}
+		.program-tabs .nav-link:hover {
+			background: rgba(0, 0, 0, 0.02);
+			color: #cd2122;
+		}
+		.program-tabs .nav-link.active {
+			background: transparent;
+			border-color: #cd2122;
+			color: #cd2122 !important;
+			box-shadow: none;
+		}
+		.program-tabs h4 {
+			margin: 0;
+			font-size: 1.15rem;
+			font-weight: 500;
+			color: inherit;
+		}
+		.course-card {
+			background: #ffffff;
+			border-radius: 8px;
+			padding: 35px 25px;
+			text-align: left;
+			box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+			transition: transform 0.3s ease, box-shadow 0.3s ease;
+			height: 100%;
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-start;
+			align-items: flex-start;
+			border: 1px solid rgba(0, 0, 0, 0.04);
+		}
+		.course-card:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+		}
+		.course-card h3 {
+			margin: 0 0 8px 0;
+			color: #042066;
+			font-weight: 600;
+			font-size: 1.5rem;
+			letter-spacing: -0.5px;
+		}
+		.course-card p {
+			margin: 0;
+			color: #777;
+			font-size: 0.95rem;
+			font-weight: 400;
+		}
 	</style>
 </head>
 
@@ -696,55 +755,75 @@
 			</div>
 
 			<!-- dubai placement -->
-			<section id="dubai-placement" class="section m-0 p-0">
+			<!-- <section id="dubai-placement" class="section m-0 p-0">
 				<img src="images/dubai-placement.png" alt="Dubai Placement Achievement" class="w-100 d-block">
-			</section>
+			</section> -->
 
 
-			<div class="section bg-transparent p-0 m-0">
-				<div class="overflow-hidden parallax d-flex align-items-center"
-					style="background-image: url('images/about/bg-programe.jpg'); min-height: 500px; background-size: cover; width: 100%;">
-					<div class="container clearfix">
+			<div class="section bg-transparent p-0 m-0" id="programs">
+				<div class="overflow-hidden parallax d-flex align-items-center" style="position: relative; background-image: url('images/about/bg-programe.jpg'); min-height: 500px; background-size: cover; width: 100%; background-position: center; background-attachment: fixed;">
+					<!-- Light Minimal Overlay -->
+					<div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(255, 255, 255, 0.75); z-index: 1;"></div>
+					
+					<div class="container clearfix" style="position: relative; z-index: 2; padding-top: 90px; padding-bottom: 90px;">
 
-						<h1 class="text-white text-center mb-5 color h1 fw-bold md-text-white">We Welcome Inquisitive
-							Minds With These
-							Programs</h1>
+						<h2 class="text-center mb-5 fw-semibold" style="color: #042066; font-size: 2.2rem; letter-spacing: -0.5px;">We Welcome Inquisitive Minds With These Programs</h2>
 
 						<div class="row">
-							<div class="col-12 col-md-4">
-								<div class="nav  block-tab-1 nav-pills" id="graduate-tabs-tab" role="tablist"
-									aria-orientation="vertical">
-
-									<a class="nav-link active text-left" id="under-graduation" data-bs-toggle="pill"
-										href="#under-graduation-tabs" role="tab" aria-controls="under-graduation-tabs"
-										aria-selected="true">
-										<h4 class="m-0 text-white h3 graduate-tabs-text">Under Graduate </h4>
-
+							<div class="col-12 col-md-3">
+								<div class="nav flex-column program-tabs nav-pills" id="graduate-tabs-tab" role="tablist" aria-orientation="vertical">
+									<a class="nav-link active text-left" id="under-graduation" data-bs-toggle="pill" href="#under-graduation-tabs" role="tab" aria-controls="under-graduation-tabs" aria-selected="true">
+										<h4>Under Graduate</h4>
 									</a>
-									<a class="nav-link text-left" id="post-graduation" data-bs-toggle="pill"
-										href="#post-graduation-tabs" role="tab" aria-controls="post-graduation-tabs"
-										aria-selected="false">
-										<h4 class="m-0 text-white  h3 graduate-tabs-text">Post Graduate </h4>
+									<a class="nav-link text-left" id="post-graduation" data-bs-toggle="pill" href="#post-graduation-tabs" role="tab" aria-controls="post-graduation-tabs" aria-selected="false">
+										<h4>Post Graduate</h4>
 									</a>
-
 								</div>
 							</div>
-							<div class="col-12 col-md-8">
-								<div class="tab-content" id="graduate-tabs-tabContent">
-									<div class="tab-pane fade show active text-left" id="under-graduation-tabs"
-										role="tabpanel" aria-labelledby="under-graduation">
-										<h3 class="fw-bold text-white h2 mt-3">BBA, BCA, B.Ed. </h3>
+							<div class="col-12 col-md-9">
+								<div class="tab-content mt-4 mt-md-0 ps-md-4" id="graduate-tabs-tabContent">
+									
+									<!-- UG Courses -->
+									<div class="tab-pane fade show active text-left" id="under-graduation-tabs" role="tabpanel" aria-labelledby="under-graduation">
+										<div class="row">
+											<div class="col-12 col-sm-6 col-md-4 mb-4">
+												<div class="course-card">
+													<h3>BBA</h3>
+													<p>Bachelor of Business Administration</p>
+												</div>
+											</div>
+											<div class="col-12 col-sm-6 col-md-4 mb-4">
+												<div class="course-card">
+													<h3>BCA</h3>
+													<p>Bachelor of Computer Applications</p>
+												</div>
+											</div>
+											<div class="col-12 col-sm-6 col-md-4 mb-4">
+												<div class="course-card">
+													<h3>B.Ed.</h3>
+													<p>Bachelor of Education</p>
+												</div>
+											</div>
+										</div>
 									</div>
-									<div class="tab-pane fade text-left" id="post-graduation-tabs" role="tabpanel"
-										aria-labelledby="post-graduation">
-										<h3 class="fw-bold text-white h2 mt-3">M.Ed. </h3>
+									
+									<!-- PG Courses -->
+									<div class="tab-pane fade text-left" id="post-graduation-tabs" role="tabpanel" aria-labelledby="post-graduation">
+										<div class="row">
+											<div class="col-12 col-sm-6 col-md-4 mb-4">
+												<div class="course-card">
+													<h3>M.Ed.</h3>
+													<p>Master of Education</p>
+												</div>
+											</div>
+										</div>
 									</div>
+
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-				<!-- .portfolio-carousel end -->
 			</div>
 
 
