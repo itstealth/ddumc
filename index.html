@@ -31,7 +31,7 @@
 	<link rel="stylesheet" href="css/custom.css" type="text/css" />
 	<!-- Premium Hero CSS -->
 	<link rel="stylesheet" href="css/premium-hero.css" type="text/css" />
-	
+
 	<base href="" target="_self">
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<style>
@@ -423,6 +423,7 @@
 				width: fit-content;
 			}
 		}
+
 		/* Custom Programs Section Styles - Minimalistic */
 		.program-tabs .nav-link {
 			background: transparent;
@@ -435,22 +436,26 @@
 			cursor: pointer;
 			text-align: left;
 		}
+
 		.program-tabs .nav-link:hover {
 			background: rgba(0, 0, 0, 0.02);
 			color: #cd2122;
 		}
+
 		.program-tabs .nav-link.active {
 			background: transparent;
 			border-color: #cd2122;
 			color: #cd2122 !important;
 			box-shadow: none;
 		}
+
 		.program-tabs h4 {
 			margin: 0;
 			font-size: 1.15rem;
 			font-weight: 500;
 			color: inherit;
 		}
+
 		.course-card {
 			background: #ffffff;
 			border-radius: 8px;
@@ -465,10 +470,12 @@
 			align-items: flex-start;
 			border: 1px solid rgba(0, 0, 0, 0.04);
 		}
+
 		.course-card:hover {
 			transform: translateY(-3px);
 			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 		}
+
 		.course-card h3 {
 			margin: 0 0 8px 0;
 			color: #042066;
@@ -476,11 +483,111 @@
 			font-size: 1.5rem;
 			letter-spacing: -0.5px;
 		}
+
 		.course-card p {
 			margin: 0;
 			color: #777;
 			font-size: 0.95rem;
 			font-weight: 400;
+		}
+
+		/* Premium "Why Choose Us" Redesign - Minimalistic & Compact */
+		.why-choose-grid {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 20px;
+		}
+		.why-choose-card {
+			width: calc(33.333% - 14px);
+			min-width: 280px;
+			background: rgba(255, 255, 255, 0.04);
+			backdrop-filter: blur(16px);
+			-webkit-backdrop-filter: blur(16px);
+			border: 1px solid rgba(255, 255, 255, 0.1);
+			border-radius: 12px;
+			padding: 20px 25px;
+			display: flex;
+			align-items: center;
+			transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+			position: relative;
+			overflow: hidden;
+		}
+		.why-choose-card::before {
+			content: '';
+			position: absolute;
+			left: 0;
+			top: 0;
+			width: 4px;
+			height: 100%;
+			background: linear-gradient(180deg, #cd2122, #ff4d4d);
+			transform: scaleY(0);
+			transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+			transform-origin: bottom;
+		}
+		.why-choose-card:hover {
+			background: rgba(255, 255, 255, 0.1);
+			transform: translateY(-5px);
+			border-color: rgba(255, 255, 255, 0.2);
+			box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+		}
+		.why-choose-card:hover::before {
+			transform: scaleY(1);
+		}
+		.why-choose-icon {
+			flex-shrink: 0;
+			width: 45px;
+			height: 45px;
+			background: rgba(255, 255, 255, 0.08);
+			border: 1px solid rgba(255, 255, 255, 0.15);
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			margin-right: 18px;
+			margin-bottom: 0;
+			color: #ffffff;
+			transition: all 0.3s ease;
+		}
+		.why-choose-card:hover .why-choose-icon {
+			background: #cd2122;
+			border-color: #cd2122;
+			transform: scale(1.1);
+			box-shadow: 0 5px 15px rgba(205, 33, 34, 0.4);
+		}
+		.why-choose-text {
+			font-size: 1.1rem;
+			font-weight: 600;
+			color: #ffffff;
+			margin: 0;
+			line-height: 1.3;
+			letter-spacing: -0.1px;
+			text-align: left;
+		}
+		.why-choose-title {
+			font-size: 2.5rem;
+			color: #ffffff;
+			font-weight: 800;
+			letter-spacing: -0.5px;
+			margin-bottom: 5px;
+		}
+		.why-choose-subtitle {
+			color: rgba(255, 255, 255, 0.8);
+			font-size: 1rem;
+			font-weight: 400;
+		}
+		@media (max-width: 991px) {
+			.why-choose-card {
+				width: calc(50% - 10px);
+			}
+		}
+		@media (max-width: 767px) {
+			.why-choose-card {
+				width: 100%;
+			}
+			.why-choose-title {
+				font-size: 2rem;
+			}
 		}
 	</style>
 </head>
@@ -638,11 +745,11 @@
 		<section class="premium-hero">
 			<!-- Mobile Image (Hidden on Desktop) -->
 			<img src="images/BCA Banner-01.jpg" class="premium-hero-mobile-img" alt="BCA Banner">
-			
+
 			<!-- Desktop Background & Content Wrapper -->
 			<div class="premium-hero-wrapper">
 				<div class="premium-hero-container">
-					
+
 					<!-- Right Form -->
 					<div class="premium-hero-form-card">
 						<div class="npf_wgts" data-height="560px" data-w="5d83d1531b53b914546edb2986651807"></div>
@@ -761,30 +868,42 @@
 
 
 			<div class="section bg-transparent p-0 m-0" id="programs">
-				<div class="overflow-hidden parallax d-flex align-items-center" style="position: relative; background-image: url('images/about/bg-programe.jpg'); min-height: 500px; background-size: cover; width: 100%; background-position: center; background-attachment: fixed;">
+				<div class="overflow-hidden parallax d-flex align-items-center"
+					style="position: relative; background-image: url('images/about/bg-programe.jpg'); min-height: 500px; background-size: cover; width: 100%; background-position: center; background-attachment: fixed;">
 					<!-- Light Minimal Overlay -->
-					<div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(255, 255, 255, 0.75); z-index: 1;"></div>
-					
-					<div class="container clearfix" style="position: relative; z-index: 2; padding-top: 90px; padding-bottom: 90px;">
+					<div
+						style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(255, 255, 255, 0.75); z-index: 1;">
+					</div>
 
-						<h2 class="text-center mb-5 fw-semibold" style="color: #042066; font-size: 2.2rem; letter-spacing: -0.5px;">We Welcome Inquisitive Minds With These Programs</h2>
+					<div class="container clearfix"
+						style="position: relative; z-index: 2; padding-top: 90px; padding-bottom: 90px;">
+
+						<h2 class="text-center mb-5 fw-semibold"
+							style="color: #042066; font-size: 2.2rem; letter-spacing: -0.5px;">We Welcome Inquisitive
+							Minds With These Programs</h2>
 
 						<div class="row">
 							<div class="col-12 col-md-3">
-								<div class="nav flex-column program-tabs nav-pills" id="graduate-tabs-tab" role="tablist" aria-orientation="vertical">
-									<a class="nav-link active text-left" id="under-graduation" data-bs-toggle="pill" href="#under-graduation-tabs" role="tab" aria-controls="under-graduation-tabs" aria-selected="true">
+								<div class="nav flex-column program-tabs nav-pills" id="graduate-tabs-tab"
+									role="tablist" aria-orientation="vertical">
+									<a class="nav-link active text-left" id="under-graduation" data-bs-toggle="pill"
+										href="#under-graduation-tabs" role="tab" aria-controls="under-graduation-tabs"
+										aria-selected="true">
 										<h4>Under Graduate</h4>
 									</a>
-									<a class="nav-link text-left" id="post-graduation" data-bs-toggle="pill" href="#post-graduation-tabs" role="tab" aria-controls="post-graduation-tabs" aria-selected="false">
+									<a class="nav-link text-left" id="post-graduation" data-bs-toggle="pill"
+										href="#post-graduation-tabs" role="tab" aria-controls="post-graduation-tabs"
+										aria-selected="false">
 										<h4>Post Graduate</h4>
 									</a>
 								</div>
 							</div>
 							<div class="col-12 col-md-9">
 								<div class="tab-content mt-4 mt-md-0 ps-md-4" id="graduate-tabs-tabContent">
-									
+
 									<!-- UG Courses -->
-									<div class="tab-pane fade show active text-left" id="under-graduation-tabs" role="tabpanel" aria-labelledby="under-graduation">
+									<div class="tab-pane fade show active text-left" id="under-graduation-tabs"
+										role="tabpanel" aria-labelledby="under-graduation">
 										<div class="row">
 											<div class="col-12 col-sm-6 col-md-4 mb-4">
 												<div class="course-card">
@@ -806,9 +925,10 @@
 											</div>
 										</div>
 									</div>
-									
+
 									<!-- PG Courses -->
-									<div class="tab-pane fade text-left" id="post-graduation-tabs" role="tabpanel" aria-labelledby="post-graduation">
+									<div class="tab-pane fade text-left" id="post-graduation-tabs" role="tabpanel"
+										aria-labelledby="post-graduation">
 										<div class="row">
 											<div class="col-12 col-sm-6 col-md-4 mb-4">
 												<div class="course-card">
@@ -833,62 +953,81 @@
 
 			<div class="section bg-transparent p-0 m-0" id="PLACEMENTS">
 				<div class="overflow-hidden d-flex align-items-center"
-					style="background-image: url('images/about/bg-place.jpg'); background-size: cover; width: 100%;">
-					<div class="container-fluid p-5">
-						<div class="row mt-5">
-							<div class="col-lg-5">
-								<div class="row">
-									<p class="text-white">Among the Top 10% of Higher Educational Institutions in Uttar
-										Pradesh</p>
-									<div class="entry-title">
-										<h2 class="h1 fw-bold toll-free">Your Career Begins Here</h2>
-									</div>
-									<p class="text-white">Bringing Dreams to Life with Inclusive Placements </p>
-									<div class="entry-title">
-										<h2 class="h2 fw-bold toll-free">200+companies to offer you the best opportunity
-										</h2>
-									</div>
+					style="position: relative; background-image: url('images/about/bg-place.jpg'); background-size: cover; background-position: center; width: 100%;">
+					
+					<!-- Premium Dark Gradient Overlay -->
+					<div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(4, 32, 102, 0.92) 0%, rgba(0, 0, 0, 0.75) 100%); z-index: 1;"></div>
+
+					<div class="container-fluid p-5" style="position: relative; z-index: 2;">
+						
+						<!-- Placements Top Row -->
+						<div class="row mt-4 mb-3 justify-content-center text-center">
+							<div class="col-lg-9">
+								<div class="badge rounded-pill text-dark px-4 py-2 mb-4 fw-semibold shadow-sm" style="background: rgba(255,255,255,0.9); font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase;">
+									Among the Top 10% of Higher Educational Institutions in UP
+								</div>
+								<h2 class="display-4 fw-bolder text-white mb-3" style="letter-spacing: -1.5px; text-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+									Your Career Begins Here
+								</h2>
+								<p class="text-white mx-auto mb-4" style="font-size: 1.25rem; opacity: 0.85; max-width: 600px; font-weight: 300;">
+									Bringing Dreams to Life with Inclusive Placements
+								</p>
+								<div class="d-inline-block p-1 rounded-pill" style="background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.15);">
+									<h2 class="h5 fw-bold text-white m-0 px-4 py-2">
+										<span style="color: #cd2122; font-size: 1.4rem;">200+</span> companies to offer you the best opportunity
+									</h2>
 								</div>
 							</div>
-							<div class="col-lg-2">
-								<img src="images/about/placement.jpg" style="border-radius: 10%;" class="thumb"
-									alt="Cover">
+						</div>
+
+						<!-- NEW Full Width "Why Choose Us" Section -->
+						<div class="row mt-5 pt-4 pb-2 border-top" style="border-color: rgba(255,255,255,0.08) !important;">
+							<div class="col-12 text-center mb-4">
+								<h2 class="why-choose-title">Why Opt for DDUMC Only?</h2>
+								<p class="why-choose-subtitle">Discover the distinct advantages that set our institution apart.</p>
 							</div>
-							<div class="col-lg-5">
-								<div class="entry-title">
-									<h2 class="h2 fw-bold toll-free">Why Opt for DDUMC Only?</h2>
-								</div>
-
-								<div class="accordion accordion-border clearfix" data-state="closed">
-									<div class="accordion-header">
-										<div class="accordion-title text-white">
-											Excellent Opportunity for Achievement
+							
+							<div class="col-12">
+								<div class="why-choose-grid">
+									<!-- Item 1 -->
+									<div class="why-choose-card">
+										<div class="why-choose-icon">
+											<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
 										</div>
+										<h4 class="why-choose-text">Excellent Opportunity for Achievement</h4>
 									</div>
 
-									<div class="accordion-header">
-										<div class="accordion-title text-white">
-											Vibrant Campus Life
+									<!-- Item 2 -->
+									<div class="why-choose-card">
+										<div class="why-choose-icon">
+											<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
 										</div>
+										<h4 class="why-choose-text">Vibrant Campus Life</h4>
 									</div>
 
-									<div class="accordion-header">
-										<div class="accordion-title text-white">
-											Cultural Diversity
+									<!-- Item 3 -->
+									<div class="why-choose-card">
+										<div class="why-choose-icon">
+											<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
 										</div>
+										<h4 class="why-choose-text">Cultural Diversity</h4>
 									</div>
 
-									<div class="accordion-header">
-										<div class="accordion-title text-white">
-											High Potential for Success
+									<!-- Item 4 -->
+									<div class="why-choose-card">
+										<div class="why-choose-icon">
+											<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
 										</div>
-									</div>
-									<div class="accordion-header">
-										<div class="accordion-title text-white">
-											Quality Education
-										</div>
+										<h4 class="why-choose-text">High Potential for Success</h4>
 									</div>
 
+									<!-- Item 5 -->
+									<div class="why-choose-card">
+										<div class="why-choose-icon">
+											<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+										</div>
+										<h4 class="why-choose-text">Quality Education</h4>
+									</div>
 								</div>
 							</div>
 						</div>
